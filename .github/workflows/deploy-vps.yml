@@ -57,10 +57,8 @@ jobs:
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
 
-          echo "=== onde mora a rota villaplaza.suporteide ==="
-          docker ps --format "{{.Names}}" | grep -i traefik || true
-          grep -rl "villaplaza" /opt/traefik /etc/traefik /opt/proxy 2>/dev/null | head -10 || true
-          grep -rh "villaplaza" /opt/traefik /etc/traefik /opt/proxy 2>/dev/null | head -10 || true
+          echo "=== labels villaplaza em todos os containers ==="
+          docker ps -a --format "{{.Names}} | {{.Labels}}" | grep -i "villaplaza" | cut -c1-500 || echo "nenhum"
           echo "=== fim diagnostico ==="
 
           REMOTE
