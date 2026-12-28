@@ -57,8 +57,12 @@ jobs:
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
 
-          echo "=== todos os containers ==="
-          docker ps -a --format "{{.Names}} | {{.Image}} | {{.Status}}"
+          echo "=== labels dos migration-proxy ==="
+          for c in grupomaisb-site-migration-proxy site-maisb-supermercado-migration-proxy showdepremiosmaisb-migration-proxy; do
+            echo "--- $c"
+            docker inspect "$c" --format "{{json .Config.Labels}}" | tr ',' '\n' | grep -i "traefik" || true
+            docker inspect "$c" --format "{{json .Config.Cmd}} {{json .Config.Entrypoint}}"
+          done
           echo "=== fim diagnostico ==="
 
           REMOTE
