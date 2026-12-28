@@ -57,6 +57,9 @@ jobs:
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
 
+          echo "=== containers villa na VPS ==="
+          docker ps -a --format "{{.Names}} | {{.Image}} | {{.Status}} | {{.Labels}}" | grep -i villa || true
+
           REMOTE
 
       - name: Verify site is live on official domain
