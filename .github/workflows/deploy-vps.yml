@@ -56,5 +56,23 @@ jobs:
           git clean -fd
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
-          
+
           REMOTE
+
+      - name: Verify site is live on official domain
+        run: |
+          set -euo pipefail
+          for domain in villaplaza.com.br www.villaplaza.com.br villaplaza.suporteide.digital; do
+            ok=""
+            for attempt in $(seq 1 12); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "https://$domain/" || echo "000")
+              echo "$domain tentativa $attempt: HTTP $code"
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 10
+            done
+            if [ -z "$ok" ]; then
+              echo "ERRO: $domain nao respondeu 200 apos o deploy" >&2
+              exit 1
+            fi
+          done
+          echo "Todos os dominios respondendo 200."
