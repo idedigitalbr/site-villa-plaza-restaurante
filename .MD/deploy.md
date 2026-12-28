@@ -3,8 +3,8 @@
 **Atualizado:** 2026-08-01
 
 ## 🌐 Produção
-- **URL Pública:** `https://villaplaza.suporteide.digital/`
-- **Subdomínio:** `villaplaza.suporteide.digital`
+- **URL Pública:** `https://villaplaza.com.br/`
+- **Domínio oficial:** `villaplaza.com.br` (homologação removida em 28/12/2026)
 - **VPS Host:** `161.97.108.92`
 - **Diretório VPS:** `/opt/villaplaza-site/app`
 - **Container Docker:** `villaplaza-web`

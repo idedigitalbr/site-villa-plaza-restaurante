@@ -76,12 +76,3 @@ jobs:
             fi
           done
           echo "Todos os dominios respondendo 200."
-
-      - name: Diagnostico origem homologacao (temporario)
-        env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
-        run: |
-          for domain in villaplaza.com.br villaplaza.suporteide.digital; do
-            code=$(curl -sk -o /dev/null -w "%{http_code}" --resolve "$domain:443:$VPS_HOST" --max-time 15 "https://$domain/" || echo "000")
-            echo "origem VPS $domain: HTTP $code"
-          done

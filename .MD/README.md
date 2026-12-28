@@ -11,7 +11,7 @@ Site institucional do Villa Plaza Restaurante em Belém-PA.
 - Caminho: G:\Meu Drive\.PROJETOS\Sites Institucionais\site-villa-plaza-restaurante
 - Branch atual: main
 - Git Remote: git@github.com:idedigitalbr/site-villa-plaza-restaurante.git
-- URL Produção: https://villaplaza.suporteide.digital/
+- URL Produção: https://villaplaza.com.br/
 - Stack principal: HTML5 / Vanilla CSS3 / JavaScript / Docker Nginx Traefik
 
 ## Estado atual
