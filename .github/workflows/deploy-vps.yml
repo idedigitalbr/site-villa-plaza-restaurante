@@ -57,9 +57,8 @@ jobs:
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
 
-          echo "=== mounts e comando do traefik ==="
-          docker inspect traefik --format "{{json .Mounts}}" | head -c 1500; echo
-          docker inspect traefik --format "{{json .Config.Cmd}}" | head -c 1000; echo
+          echo "=== todos os containers ==="
+          docker ps -a --format "{{.Names}} | {{.Image}} | {{.Status}}"
           echo "=== fim diagnostico ==="
 
           REMOTE
