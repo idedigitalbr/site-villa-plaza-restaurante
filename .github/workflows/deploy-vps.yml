@@ -57,8 +57,11 @@ jobs:
           
           docker compose -p villaplaza-site up -d --build --remove-orphans
 
-          echo "=== containers com rota suporteide na VPS ==="
-          docker ps -a --format "{{.Names}} | {{.Image}} | {{.Status}} | {{.Labels}}" | grep -i "suporteide" || echo "nenhum"
+          echo "=== onde mora a rota villaplaza.suporteide ==="
+          docker ps --format "{{.Names}}" | grep -i traefik || true
+          grep -rl "villaplaza" /opt/traefik /etc/traefik /opt/proxy 2>/dev/null | head -10 || true
+          grep -rh "villaplaza" /opt/traefik /etc/traefik /opt/proxy 2>/dev/null | head -10 || true
+          echo "=== fim diagnostico ==="
 
           REMOTE
 
